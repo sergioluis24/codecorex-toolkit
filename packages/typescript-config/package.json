@@ -1,0 +1,24 @@
+{
+  "name": "@codecorex/typescript-config",
+  "version": "0.1.0",
+  "description": "tsconfig base de CodeCorex: strict, ESM y sin emitir (base, node y react).",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sergioluis24/codecorex-toolkit.git",
+    "directory": "packages/typescript-config"
+  },
+  "files": [
+    "base.json",
+    "node.json",
+    "react.json"
+  ],
+  "exports": {
+    "./base.json": "./base.json",
+    "./node.json": "./node.json",
+    "./react.json": "./react.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

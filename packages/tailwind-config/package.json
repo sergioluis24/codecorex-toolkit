@@ -1,0 +1,23 @@
+{
+  "name": "@codecorex/tailwind-config",
+  "version": "0.1.0",
+  "description": "Base de accesibilidad para Tailwind v4 (foco visible, reduced-motion, táctil). Sin colores de marca.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sergioluis24/codecorex-toolkit.git",
+    "directory": "packages/tailwind-config"
+  },
+  "files": [
+    "base.css"
+  ],
+  "exports": {
+    "./base.css": "./base.css"
+  },
+  "peerDependencies": {
+    "tailwindcss": "^4"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

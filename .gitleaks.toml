@@ -1,0 +1,35 @@
+# Configuración base de gitleaks para proyectos CodeCorex.
+# Cópiala a la raíz del proyecto como .gitleaks.toml. La usa el workflow
+# reutilizable secrets-scan.yml de sergioluis24/codecorex-workflows.
+#
+# Las reglas por defecto de gitleaks no detectan una URL de base de datos con la
+# contraseña dentro ni marcan un .env por existir; aquí van esas dos reglas
+# además de las de siempre. Añade reglas propias del proyecto al final (por
+# ejemplo, un ADMIN_TOKEN).
+#
+# Probar en local: gitleaks git --config .gitleaks.toml --redact .
+
+[extend]
+useDefault = true
+
+# URL de base de datos con usuario y contraseña: postgresql://usuario:clave@host/...
+[[rules]]
+id = "codecorex-connection-string"
+description = "URL de base de datos con contraseña embebida"
+regex = '''(?i)\b(?:postgres(?:ql)?|mysql|mariadb|mongodb(?:\+srv)?|rediss?)://[^:@/\s'"]+:([^@/\s'"]+)@[^\s'"]+'''
+secretGroup = 1
+keywords = ["://"]
+
+  # Placeholders de documentación y credenciales sintéticas de CI.
+  [[rules.allowlists]]
+  regexTarget = "secret"
+  regexes = ['''^(?i)(password|pass|clave|contrasena|ci|dummy|test|postgres|changeme|secret|x+|\*+|<[^>]*>|\$\{?[A-Z_]+\}?)$''']
+
+# Un .env commiteado, tenga lo que tenga. Solo se permite .env.example.
+[[rules]]
+id = "codecorex-env-file"
+description = "Archivo .env commiteado (solo se permite .env.example)"
+path = '''(?i)(^|/)[^/]*\.env(\.[^/]+)?$'''
+
+  [[rules.allowlists]]
+  paths = ['''(?i)\.env\.example$''']

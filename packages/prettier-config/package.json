@@ -1,0 +1,23 @@
+{
+  "name": "@codecorex/prettier-config",
+  "version": "0.1.0",
+  "description": "Configuración de Prettier de CodeCorex.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sergioluis24/codecorex-toolkit.git",
+    "directory": "packages/prettier-config"
+  },
+  "files": [
+    "index.json"
+  ],
+  "exports": {
+    ".": "./index.json"
+  },
+  "peerDependencies": {
+    "prettier": "^3"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

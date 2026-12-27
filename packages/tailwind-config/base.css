@@ -1,0 +1,33 @@
+/*
+ * Base de CodeCorex para Tailwind v4. Importar después de tailwindcss:
+ *
+ *   @import "tailwindcss";
+ *   @import "@codecorex/tailwind-config/base.css";
+ *
+ * Solo trae accesibilidad y comportamiento, sin colores de marca: la marca de
+ * cada cliente va en su propio @theme (lo genera la skill design-tokens).
+ */
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    /* Sin el retardo de 300 ms del doble toque en móviles. */
+    touch-action: manipulation;
+    text-size-adjust: 100%;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-focus, currentColor);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

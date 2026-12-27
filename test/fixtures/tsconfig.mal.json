@@ -1,0 +1,1 @@
+{ "extends": "@codecorex/typescript-config/base.json", "include": ["mal/indice.ts"] }

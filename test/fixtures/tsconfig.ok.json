@@ -1,0 +1,5 @@
+{
+  "extends": "@codecorex/typescript-config/react.json",
+  "compilerOptions": { "types": [] },
+  "include": ["ok/**/*"]
+}
