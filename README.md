@@ -54,9 +54,6 @@ CSS principal (Tailwind v4):
 
 > TypeScript va fijado en `~6.0` porque typescript-eslint aún no admite TypeScript 7.
 
-> **Antes de la primera publicación en npm** (falta crear la organización `codecorex` en npmjs.com), se puede
-> instalar desde GitHub: `pnpm add -D "github:sergioluis24/codecorex-toolkit#path:/packages/eslint-config"`.
-
 ## Desarrollo
 
 ```bash
@@ -72,19 +69,30 @@ pnpm format:check
 
 ## Publicar en npm
 
-1. Crear la organización `codecorex` en [npmjs.com](https://www.npmjs.com/org/create) (gratis para paquetes
-   públicos) y un token de automatización.
-2. Guardarlo en este repo como el secret `NPM_TOKEN`.
-3. Activar _Settings → Actions → General → Allow GitHub Actions to create and approve pull requests_.
+Los paquetes se publican desde GitHub Actions con _trusted publishing_ (OIDC), sin tokens guardados en el repo.
+[`release.yml`](.github/workflows/release.yml) abre un PR "versionar paquetes" cuando llegan changesets a
+`main`, y publica al mergearlo.
 
-Desde ahí, [`release.yml`](.github/workflows/release.yml) abre un PR "versionar paquetes" cuando llegan
-changesets a `main`, y publica al mergearlo. Sin `NPM_TOKEN` no hace nada.
+Para que funcione, cada paquete tiene en npmjs.com (Settings → Trusted publisher → GitHub Actions):
+
+| Campo                | Valor               |
+| -------------------- | ------------------- |
+| Organization or user | `sergioluis24`      |
+| Repository           | `codecorex-toolkit` |
+| Workflow filename    | `release.yml`       |
+| Environment          | vacío               |
+
+Y en este repo: _Settings → Actions → General → Allow GitHub Actions to create and approve pull requests_.
+
+Un paquete **nuevo** se publica la primera vez a mano (`pnpm login` y `pnpm publish --filter <paquete>`),
+porque el trusted publisher se configura sobre un paquete que ya existe.
 
 ## Migración a CodeCorex-RD
 
 Transferir el repo (Settings → Danger Zone → Transfer) y reemplazar `sergioluis24/codecorex-` por
 `CodeCorex-RD/codecorex-` en `.github/workflows/`, en los `repository.url` de `packages/*/package.json` y en este
-README.
+README. Después, en npmjs.com, cambia el trusted publisher de cada paquete a
+`CodeCorex-RD` / `codecorex-toolkit`.
 
 ## Licencia
 
